@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguyễn Phạm Tiến Đạt — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  /* ─── CSS VARIABLES ─── */
+  :root {
+    --cream:       #F5F0E8;
+    --parchment:   #EDE4D0;
+    --sand:        #D4C4A0;
+    --bark:        #8B6F47;
+    --earth:       #5C4A32;
+    --ink:         #2C2416;
+    --forest:      #3A5A40;
+    --moss:        #6B8F5E;
+    --sage:        #9DB89A;
+    --gold:        #C8A84B;
+    --gold-light:  #E8C97A;
+    --rust:        #A0522D;
+    --white:       #FFFEF9;
+    --text-muted:  #7A6A52;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Lora', 'Times New Roman', serif;
+    --font-light:   'Crimson Pro', Georgia, serif;
+
+    --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-sm: 0 2px 12px rgba(44,36,22,0.08);
+    --shadow-md: 0 6px 32px rgba(44,36,22,0.13);
+    --shadow-lg: 0 16px 64px rgba(44,36,22,0.18);
+  }
+
+  /* ─── RESET & BASE ─── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--gold-light); color: var(--ink); }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--parchment); }
+  ::-webkit-scrollbar-thumb { background: var(--bark); border-radius: 3px; }
+
+  /* ─── ORNAMENT DIVIDERS ─── */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: 0.5rem;
+    margin: 2rem 0;
+    opacity: 0.7;
+  }
+  .divider {
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.5rem auto;
+  }
+  .divider-full {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sand), var(--gold), var(--sand), transparent);
+    margin: 3rem 0;
+  }
+
+  /* ─── NAVBAR ─── */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--sand);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    transition: var(--transition);
+  }
+  .navbar.scrolled {
+    background: rgba(237, 228, 208, 0.97);
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-brand {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--earth);
+    letter-spacing: 0.03em;
+  }
+  .nav-brand span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-light);
+    font-size: 0.95rem;
+    color: var(--earth);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    position: relative;
+    transition: color var(--transition);
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0; right: 0; height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--transition);
+  }
+  .nav-links a:hover { color: var(--forest); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--earth); transition: var(--transition); }
+
+  /* ─── HERO BANNER ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(200,168,75,0.08) 0%, transparent 60%),
+      linear-gradient(175deg, var(--cream) 0%, var(--parchment) 50%, var(--cream) 100%);
+  }
+  /* Decorative background pattern */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 25%, rgba(107,143,94,0.06) 0%, transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(200,168,75,0.07) 0%, transparent 40%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238B6F47' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeUp 1.2s ease both;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--bark);
+    font-family: var(--font-light);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.4rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--forest);
+  }
+  .hero-subtitle {
+    font-family: var(--font-light);
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    color: var(--bark);
+    letter-spacing: 0.04em;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 3rem;
+    font-style: italic;
+    line-height: 1.9;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2.4rem;
+    font-family: var(--font-light);
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid;
+    transition: var(--transition);
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .btn-primary {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--cream);
+  }
+  .btn-primary:hover {
+    background: var(--earth);
+    border-color: var(--earth);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    background: transparent;
+    border-color: var(--bark);
+    color: var(--bark);
+  }
+  .btn-outline:hover {
+    background: var(--bark);
+    color: var(--cream);
+    transform: translateY(-2px);
+  }
+  /* Decorative leaf/branch SVG in hero */
+  .hero-deco {
+    position: absolute;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .hero-deco-left { left: -80px; top: 50%; transform: translateY(-50%); width: 300px; }
+  .hero-deco-right { right: -80px; top: 50%; transform: translateY(-50%) scaleX(-1); width: 300px; }
+
+  /* ─── ABOUT ─── */
+  .section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-full { padding: 6rem 2rem; }
+  .section-label {
+    font-family: var(--font-light);
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-title em { color: var(--forest); font-style: italic; }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .about-portrait {
+    position: relative;
+  }
+  .about-portrait-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--parchment), var(--sand));
+    border: 1px solid var(--sand);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-portrait-frame::before {
+    content: '';
+    position: absolute; inset: 8px;
+    border: 1px dashed var(--bark);
+    opacity: 0.3;
+  }
+  .portrait-initials {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--bark);
+    opacity: 0.2;
+    letter-spacing: -0.05em;
+  }
+  .about-portrait-tag {
+    position: absolute; bottom: -1rem; right: -1rem;
+    background: var(--forest);
+    color: var(--cream);
+    padding: 0.6rem 1.2rem;
+    font-family: var(--font-light);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .about-info p {
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+  .about-tags {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin: 2rem 0;
+  }
+  .tag {
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--sand);
+    font-family: var(--font-light);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    color: var(--bark);
+    border-radius: 2px;
+    background: var(--white);
+    transition: var(--transition);
+  }
+  .tag:hover { background: var(--forest); border-color: var(--forest); color: var(--cream); }
+  .about-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--forest);
+    display: block;
+  }
+  .stat-label {
+    font-family: var(--font-light);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-strip {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1.5rem 2rem;
+    display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; align-items: center;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 0.7rem;
+    font-family: var(--font-light);
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+  }
+  .contact-icon {
+    width: 28px; height: 28px;
+    border: 1px solid rgba(200,168,75,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    color: var(--gold);
+  }
+
+  /* ─── BLOG / POSTS ─── */
+  .blog-section {
+    background: var(--parchment);
+    padding: 6rem 2rem;
+  }
+  .blog-inner { max-width: 1100px; margin: 0 auto; }
+  .blog-header { margin-bottom: 3rem; }
+  .blog-filters {
+    display: flex; gap: 0.8rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .filter-btn {
+    padding: 0.35rem 1.1rem;
+    border: 1px solid var(--sand);
+    background: transparent;
+    font-family: var(--font-light);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bark);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--cream);
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+  .post-card {
+    background: var(--white);
+    border: 1px solid var(--sand);
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: pointer;
+    display: flex; flex-direction: column;
+  }
+  .post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--bark);
+  }
+  .post-card-header {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .post-card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .post-category {
+    font-family: var(--font-light);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .post-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 0.7rem;
+    transition: color var(--transition);
+  }
+  .post-card:hover .post-title { color: var(--forest); }
+  .post-excerpt {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    flex: 1;
+  }
+  .post-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--parchment);
+  }
+  .post-date {
+    font-family: var(--font-light);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .post-read-more {
+    font-family: var(--font-light);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--forest);
+    position: relative;
+  }
+  .post-read-more::after {
+    content: ' →';
+    transition: margin-left var(--transition);
+  }
+  .post-card:hover .post-read-more::after { margin-left: 4px; }
+
+  /* ─── SKILLS ─── */
+  .skills-section { background: var(--white); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .skill-item {
+    padding: 1.8rem;
+    border: 1px solid var(--sand);
+    background: var(--cream);
+    transition: var(--transition);
+  }
+  .skill-item:hover {
+    border-color: var(--forest);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+  }
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .skill-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .skill-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .skill-bar {
+    margin-top: 1rem;
+    height: 3px;
+    background: var(--sand);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--forest), var(--moss));
+    border-radius: 2px;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ─── INTERESTS ─── */
+  .interests-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 3rem;
+  }
+  .interest-item {
+    padding: 3rem 2rem;
+    text-align: center;
+    border: 1px solid var(--sand);
+    transition: var(--transition);
+  }
+  .interest-item:hover {
+    background: var(--forest);
+    border-color: var(--forest);
+  }
+  .interest-item:hover .interest-name,
+  .interest-item:hover .interest-desc,
+  .interest-item:hover .interest-icon { color: var(--cream); }
+  .interest-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; transition: color var(--transition); }
+  .interest-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    transition: color var(--transition);
+  }
+  .interest-desc {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    transition: color var(--transition);
+  }
+
+  /* ─── CONTACT SECTION ─── */
+  .contact-section {
+    background: linear-gradient(160deg, var(--ink) 0%, #1a1208 100%);
+    color: var(--cream);
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 50%, rgba(107,143,94,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 70% 50%, rgba(200,168,75,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .contact-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: start;
+  }
+  .contact-section .section-label { color: var(--gold); }
+  .contact-section .section-title { color: var(--cream); }
+  .contact-section .divider { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .contact-list { list-style: none; margin-top: 2rem; }
+  .contact-list li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.6rem;
+  }
+  .contact-list .icon {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(200,168,75,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .contact-list .label {
+    font-family: var(--font-light);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .contact-list .value {
+    color: rgba(245,240,232,0.85);
+    font-size: 0.95rem;
+  }
+  .contact-quote {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,168,75,0.15);
+    padding: 2.5rem;
+    margin-top: 2rem;
+  }
+  .quote-text {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.85);
+    margin-bottom: 1rem;
+  }
+  .quote-author {
+    font-family: var(--font-light);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0f0c06;
+    color: rgba(245,240,232,0.4);
+    text-align: center;
+    padding: 2rem;
+    font-family: var(--font-light);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+  }
+  footer span { color: var(--gold); }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(44,36,22,0.7);
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; animation: fadeIn 0.3s ease; }
+  .modal-box {
+    background: var(--white);
+    max-width: 640px; width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 3rem;
+    position: relative;
+    border: 1px solid var(--sand);
+    animation: slideUp 0.4s ease;
+  }
+  .modal-close {
+    position: absolute; top: 1.2rem; right: 1.5rem;
+    font-size: 1.5rem; cursor: pointer; color: var(--text-muted);
+    line-height: 1;
+    transition: color var(--transition);
+  }
+  .modal-close:hover { color: var(--ink); }
+  .modal-category {
+    font-family: var(--font-light);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+  .modal-date {
+    font-family: var(--font-light);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .modal-content {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+  .modal-content p { margin-bottom: 1rem; }
+
+  /* ─── SCROLL TO TOP ─── */
+  .scroll-top {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 500;
+    width: 44px; height: 44px;
+    background: var(--forest);
+    color: var(--cream);
+    border: none; cursor: pointer;
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    opacity: 0; pointer-events: none;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: auto; }
+  .scroll-top:hover { background: var(--earth); transform: translateY(-3px); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--parchment); padding: 1rem 2rem 2rem; border-bottom: 1px solid var(--sand); }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .interests-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-stats { grid-template-columns: repeat(3, 1fr); }
+    .blog-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .interests-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">N.P.T.<span>Đạt</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">Giới Thiệu</a></li>
+    <li><a href="#blog">Bài Viết</a></li>
+    <li><a href="#skills">Kỹ Năng</a></li>
+    <li><a href="#interests">Sở Thích</a></li>
+    <li><a href="#contact">Liên Hệ</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ HERO BANNER ═══════════════════════ -->
+<section class="hero" id="home">
+  <!-- Decorative SVG branches -->
+  <svg class="hero-deco hero-deco-left" viewBox="0 0 200 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 400 Q80 300 90 200 Q100 100 80 0" stroke="#6B8F5E" stroke-width="2" fill="none"/>
+    <path d="M90 200 Q50 170 20 150" stroke="#6B8F5E" stroke-width="1.5" fill="none"/>
+    <path d="M85 260 Q45 240 10 220" stroke="#6B8F5E" stroke-width="1.5" fill="none"/>
+    <path d="M92 170 Q130 140 160 110" stroke="#6B8F5E" stroke-width="1.5" fill="none"/>
+    <path d="M88 130 Q120 100 140 70" stroke="#6B8F5E" stroke-width="1" fill="none"/>
+    <circle cx="20" cy="150" r="3" fill="#6B8F5E" opacity="0.4"/>
+    <circle cx="10" cy="220" r="3" fill="#6B8F5E" opacity="0.4"/>
+    <circle cx="160" cy="110" r="3" fill="#6B8F5E" opacity="0.4"/>
+  </svg>
+  <svg class="hero-deco hero-deco-right" viewBox="0 0 200 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 400 Q80 300 90 200 Q100 100 80 0" stroke="#6B8F5E" stroke-width="2" fill="none"/>
+    <path d="M90 200 Q50 170 20 150" stroke="#6B8F5E" stroke-width="1.5" fill="none"/>
+    <path d="M85 260 Q45 240 10 220" stroke="#6B8F5E" stroke-width="1.5" fill="none"/>
+    <path d="M92 170 Q130 140 160 110" stroke="#6B8F5E" stroke-width="1.5" fill="none"/>
+    <circle cx="20" cy="150" r="3" fill="#6B8F5E" opacity="0.4"/>
+    <circle cx="160" cy="110" r="3" fill="#6B8F5E" opacity="0.4"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Portfolio Cá Nhân ✦</div>
+    <h1 class="hero-name">Nguyễn Phạm<br><em>Tiến Đạt</em></h1>
+    <p class="hero-subtitle">Sinh viên Sư Phạm Tin Học · Đại học Đà Lạt · Khóa 2025</p>
+    <p class="hero-desc">
+      "Tri thức là ngọn đèn soi sáng con đường, còn đam mê là ngọn lửa giữ bước chân không mỏi."
+    </p>
+    <div class="hero-cta">
+      <a href="#blog" class="btn btn-primary">Xem Bài Viết</a>
+      <a href="#contact" class="btn btn-outline">Liên Hệ Tôi</a>
+    </div>
+    <div class="ornament" style="margin-top: 3rem;">✦ ✦ ✦</div>
+  </div>
+</section>
+
+<!-- Contact strip -->
+<div class="contact-strip">
+  <div class="contact-item">
+    <div class="contact-icon">📞</div>
+    <span>0945 205 190</span>
+  </div>
+  <div class="contact-item">
+    <div class="contact-icon">✉</div>
+    <span>ndatueh259@gmail.com</span>
+  </div>
+  <div class="contact-item">
+    <div class="contact-icon">📘</div>
+    <span>Facebook: Nguyễn Đạt</span>
+  </div>
+  <div class="contact-item">
+    <div class="contact-icon">🎵</div>
+    <span>TikTok: @tekachi_08</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ ABOUT ═══════════════════════════ -->
+<section id="about">
+  <div class="section">
+    <div class="reveal">
+      <div class="section-label">✦ Về Tôi</div>
+      <h2 class="section-title">Chân Dung <em>Sinh Viên</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-portrait reveal">
+        <div class="about-portrait-frame">
+          <img src="https://scontent.fsgn2-5.fna.fbcdn.net/v/t39.30808-6/683409470_122160040754956708_6586410377778877049_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=104&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=6OeaD4rTJ1EQ7kNvwGRIEu8&_nc_oc=AdrorL1hI450aMQcUi5qupqNyLwftgFp_UCI23hMG1mOQqRK4kvXkTN8B7D_y_oJ2XIX-tc88NvIj3E2ag9QtUo4&_nc_zt=23&_nc_ht=scontent.fsgn2-5.fna&_nc_gid=bdQwcGiAHPNTPB112rwhYw&_nc_ss=7b2a8&oh=00_Af6ALRcWX-nrbVk9SyQqNq1FR3gu5Tw5a_BzE83uPvQZPg&oe=6A1B7A3F">
+        </div>
+        <div class="about-portrait-tag">SV Sư Phạm Tin</div>
+      </div>
+      <div class="about-info reveal">
+        <p>
+          Xin chào! Tôi là <strong>Nguyễn Phạm Tiến Đạt</strong> — sinh viên năm nhất ngành
+          <strong>Sư Phạm Tin Học</strong> tại Trường Đại học Đà Lạt. Tôi lớn lên với niềm yêu thích
+          công nghệ thông tin từ nhỏ và chọn con đường giáo dục để có thể truyền cảm hứng cho
+          thế hệ trẻ trong tương lai.
+        </p>
+        <p>
+          Bên cạnh việc học tập, tôi dành thời gian cho nghiên cứu, khám phá những kiến thức mới,
+          tham gia các hoạt động thể thao và phiêu lưu cùng bạn bè. Tôi tin rằng một giáo viên
+          giỏi không chỉ cần nắm vững chuyên môn mà còn cần có tầm nhìn rộng và trái tim nhiệt huyết.
+        </p>
+        <p>
+          Website này là nơi tôi chia sẻ những suy nghĩ, kiến thức và bài học của mình trên nhiều
+          lĩnh vực — từ giáo dục, công nghệ đến thể thao và đời sống xã hội.
+        </p>
+        <div class="about-tags">
+          <span class="tag">Công Nghệ</span>
+          <span class="tag">Giáo Dục</span>
+          <span class="tag">Nghiên Cứu</span>
+          <span class="tag">Thể Thao</span>
+          <span class="tag">Phiêu Lưu</span>
+          <span class="tag">Sư Phạm</span>
+          <span class="tag">Đà Lạt</span>
+        </div>
+        <div class="divider-full"></div>
+        <div class="about-stats">
+          <div class="stat-item">
+            <span class="stat-num">1</span>
+            <span class="stat-label">Năm Học</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">20+</span>
+            <span class="stat-label">Bài Viết</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">4</span>
+            <span class="stat-label">Lĩnh Vực</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ BLOG ═══════════════════════════ -->
+<section class="blog-section" id="blog">
+  <div class="blog-inner">
+    <div class="blog-header reveal">
+      <div class="section-label">✦ Chia Sẻ & Học Hỏi</div>
+      <h2 class="section-title">Bài Viết <em>Nổi Bật</em></h2>
+      <div class="divider"></div>
+      <p style="color:var(--text-muted); max-width:560px; font-size:0.95rem; margin-top:1rem;">
+        Tổng hợp các bài viết về giáo dục, thể thao, chính trị và kinh tế — góc nhìn từ một sinh viên trẻ đang trên hành trình khám phá thế giới.
+      </p>
+    </div>
+    <div class="blog-filters reveal">
+      <button class="filter-btn active" onclick="filterPosts('all', this)">Tất Cả</button>
+      <button class="filter-btn" onclick="filterPosts('giaoduc', this)">Giáo Dục</button>
+      <button class="filter-btn" onclick="filterPosts('thethao', this)">Thể Thao</button>
+      <button class="filter-btn" onclick="filterPosts('chinhtrị', this)">Chính Trị</button>
+      <button class="filter-btn" onclick="filterPosts('kinhte', this)">Kinh Tế</button>
+    </div>
+    <div class="blog-grid" id="blogGrid">
+      <!-- Posts will be injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ SKILLS ═══════════════════════════ -->
+<section id="skills">
+  <div class="section skills-section">
+    <div class="reveal">
+      <div class="section-label">✦ Năng Lực</div>
+      <h2 class="section-title">Kỹ Năng & <em>Chuyên Môn</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-item reveal">
+        <div class="skill-icon">💻</div>
+        <div class="skill-name">Lập Trình Cơ Bản</div>
+        <div class="skill-desc">Python, C++, HTML/CSS — nền tảng lập trình vững chắc từ chương trình đại học.</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-icon">🎓</div>
+        <div class="skill-name">Phương Pháp Sư Phạm</div>
+        <div class="skill-desc">Nghiên cứu các phương pháp dạy học tích cực, học hỏi từ thầy cô và thực tiễn.</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-icon">🔬</div>
+        <div class="skill-name">Nghiên Cứu Khoa Học</div>
+        <div class="skill-desc">Tư duy phân tích, tổng hợp tài liệu và đề xuất giải pháp cho các vấn đề thực tiễn.</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">Thiết Kế Web</div>
+        <div class="skill-desc">HTML, CSS, JavaScript cơ bản — đam mê tạo ra những giao diện đẹp và tiện dụng.</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Phân Tích Dữ Liệu</div>
+        <div class="skill-desc">Excel, Google Sheets, Python pandas — xử lý và trực quan hóa dữ liệu cơ bản.</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-icon">🤝</div>
+        <div class="skill-name">Kỹ Năng Mềm</div>
+        <div class="skill-desc">Giao tiếp, làm việc nhóm, quản lý thời gian và tư duy sáng tạo trong giải quyết vấn đề.</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ INTERESTS ═══════════════════════ -->
+<section id="interests">
+  <div style="padding: 6rem 2rem; max-width:1100px; margin:0 auto;">
+    <div class="reveal" style="text-align:center; margin-bottom:0.5rem;">
+      <div class="section-label">✦ Đam Mê</div>
+      <h2 class="section-title">Những <em>Sở Thích</em> Của Tôi</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="interests-grid reveal">
+      <div class="interest-item">
+        <span class="interest-icon">💡</span>
+        <div class="interest-name">Công Nghệ</div>
+        <div class="interest-desc">Đam mê theo dõi xu hướng AI, lập trình và các công nghệ mới nhất thay đổi thế giới.</div>
+      </div>
+      <div class="interest-item">
+        <span class="interest-icon">🔭</span>
+        <div class="interest-name">Nghiên Cứu</div>
+        <div class="interest-desc">Yêu thích đọc sách, tìm hiểu khoa học và khám phá những kiến thức chưa từng biết.</div>
+      </div>
+      <div class="interest-item">
+        <span class="interest-icon">🏔️</span>
+        <div class="interest-name">Phiêu Lưu</div>
+        <div class="interest-desc">Thích khám phá thiên nhiên Đà Lạt, leo núi và trải nghiệm những vùng đất mới.</div>
+      </div>
+      <div class="interest-item">
+        <span class="interest-icon">⚽</span>
+        <div class="interest-name">Thể Thao</div>
+        <div class="interest-desc">Chơi bóng đá, cầu lông và chạy bộ — duy trì sức khoẻ và tinh thần tốt mỗi ngày.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CONTACT ═══════════════════════ -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-label">✦ Kết Nối</div>
+      <h2 class="section-title">Liên Hệ <em>Với Tôi</em></h2>
+      <div class="divider"></div>
+      <p style="color:rgba(245,240,232,0.6); font-size:0.92rem; margin-top:1rem; line-height:1.8;">
+        Hãy liên hệ với tôi qua các kênh bên dưới. Tôi luôn sẵn sàng kết nối, học hỏi và chia sẻ.
+      </p>
+      <ul class="contact-list">
+        <li>
+          <div class="icon">👤</div>
+          <div>
+            <span class="label">Họ & Tên</span>
+            <span class="value">Nguyễn Phạm Tiến Đạt</span>
+          </div>
+        </li>
+        <li>
+          <div class="icon">🎓</div>
+          <div>
+            <span class="label">Trường</span>
+            <span class="value">Đại học Đà Lạt — Sư Phạm Tin Học, Năm 1</span>
+          </div>
+        </li>
+        <li>
+          <div class="icon">📞</div>
+          <div>
+            <span class="label">Điện Thoại</span>
+            <span class="value">0945 205 190</span>
+          </div>
+        </li>
+        <li>
+          <div class="icon">✉</div>
+          <div>
+            <span class="label">Email</span>
+            <span class="value">ndatueh259@gmail.com</span>
+          </div>
+        </li>
+        <li>
+          <div class="icon">📘</div>
+          <div>
+            <span class="label">Facebook</span>
+            <span class="value">Nguyễn Đạt</span>
+          </div>
+        </li>
+        <li>
+          <div class="icon">🎵</div>
+          <div>
+            <span class="label">TikTok</span>
+            <span class="value">Nguyễn Đạt · ID: @tekachi_08</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="contact-quote">
+        <p class="quote-text">
+          "Giáo dục không phải là việc nhồi nhét kiến thức, mà là thắp sáng ngọn lửa ham học hỏi."
+        </p>
+        <span class="quote-author">— William Butler Yeats</span>
+      </div>
+      <div class="contact-quote" style="margin-top:1.5rem;">
+        <p class="quote-text">
+          "Hãy học như thể bạn sẽ sống mãi mãi, hãy sống như thể bạn sẽ chết vào ngày mai."
+        </p>
+        <span class="quote-author">— Mahatma Gandhi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer>
+  <p>© 2024–2025 <span>Nguyễn Phạm Tiến Đạt</span> · Sinh viên Sư Phạm Tin Học · Đại học Đà Lạt</p>
+  <p style="margin-top:0.5rem;">Thiết kế với ♥ tại Đà Lạt, Việt Nam</p>
+</footer>
+
+<!-- ═══════════════════════════ MODAL ═══════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <span class="modal-close" onclick="closeModal()">&times;</span>
+    <div class="modal-category" id="modalCategory"></div>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <div class="modal-date" id="modalDate"></div>
+    <div class="divider"></div>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ SCROLL TOP ═══════════════════════ -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ═══════════════════════════ JAVASCRIPT ═══════════════════════ -->
+<script>
+/* ── DATA ── */
+const posts = [
+  // GIÁO DỤC
+  {
+    id: 1, cat: 'giaoduc', catLabel: 'Giáo Dục',
+    emoji: '📚', color: '#3A5A40', bg: '#EDF4EE',
+    title: 'Chuyển Đổi Số Trong Giáo Dục: Cơ Hội Và Thách Thức',
+    date: '15 Tháng 11, 2024',
+    excerpt: 'Công nghệ thông tin đang làm thay đổi căn bản cách dạy và học trong thế kỷ 21. Nhưng liệu chúng ta đã sẵn sàng?',
+    content: `<p>Chuyển đổi số trong giáo dục đang trở thành xu hướng tất yếu trên toàn cầu. Tại Việt Nam, đặc biệt sau đại dịch COVID-19, các nhà trường đã bắt buộc phải thích nghi với hình thức dạy học trực tuyến.</p>
+    <p>Những lợi ích rõ ràng bao gồm: khả năng tiếp cận kiến thức mọi lúc mọi nơi, cá nhân hóa lộ trình học tập, và tiết kiệm chi phí đáng kể. Các nền tảng như Google Classroom, Microsoft Teams for Education, hay Zoom đã trở nên quen thuộc với cả thầy cô và học sinh.</p>
+    <p>Tuy nhiên, thách thức cũng không nhỏ. Nhiều học sinh ở vùng nông thôn, miền núi vẫn chưa có đủ thiết bị và đường truyền internet để học online. Khoảng cách số đang trở thành một vấn đề bất bình đẳng giáo dục nghiêm trọng cần được giải quyết ngay.</p>
+    <p>Là một sinh viên sư phạm, tôi nhận thấy rằng tương lai của giáo dục sẽ là sự kết hợp hài hòa giữa công nghệ và sự kết nối con người. Giáo viên không bị thay thế bởi AI — họ sẽ trở thành những người hướng dẫn, truyền cảm hứng với sự hỗ trợ của công nghệ.</p>`
+  },
+  {
+    id: 2, cat: 'giaoduc', catLabel: 'Giáo Dục',
+    emoji: '🏫', color: '#5C4A32', bg: '#F5EDD8',
+    title: 'Phương Pháp Học Chủ Động: Khi Học Sinh Trở Thành Trung Tâm',
+    date: '22 Tháng 11, 2024',
+    excerpt: 'Mô hình giáo dục lấy học sinh làm trung tâm đang dần thay thế lối truyền thụ một chiều. Đây là cuộc cách mạng thực sự trong lớp học.',
+    content: `<p>Trong nhiều thập kỷ, mô hình giáo dục truyền thống đặt giáo viên ở vị trí trung tâm — người nói, học sinh nghe và ghi chép. Nhưng nghiên cứu giáo dục hiện đại cho thấy phương pháp này không đạt hiệu quả tối ưu.</p>
+    <p>Học chủ động (Active Learning) bao gồm các kỹ thuật như: thảo luận nhóm, dự án thực tiễn, học qua trò chơi (Gamification), phương pháp lật ngược (Flipped Classroom), và học theo dự án (Project-Based Learning). Tất cả đều hướng đến việc học sinh tự mình xây dựng kiến thức.</p>
+    <p>Nghiên cứu của Edgar Dale (Hình nón Kinh nghiệm) chỉ ra rằng chúng ta chỉ nhớ 10% những gì đọc, 20% những gì nghe, nhưng nhớ đến 90% những gì ta tự làm và truyền lại cho người khác. Đây là lý do tại sao phương pháp học tích cực lại hiệu quả đến vậy.</p>
+    <p>Với tư cách là sinh viên sư phạm tương lai, tôi đang nghiên cứu và học hỏi các phương pháp này để áp dụng vào việc dạy học sau này, đặc biệt trong môn Tin Học — môn học rất phù hợp với phương pháp thực hành.</p>`
+  },
+  {
+    id: 3, cat: 'giaoduc', catLabel: 'Giáo Dục',
+    emoji: '🤖', color: '#3A5A40', bg: '#EDF4EE',
+    title: 'Trí Tuệ Nhân Tạo Và Tương Lai Của Nghề Dạy Học',
+    date: '5 Tháng 12, 2024',
+    excerpt: 'ChatGPT, Claude, Gemini... AI đang xâm nhập vào lớp học. Giáo viên có nên lo lắng hay nên đón nhận?',
+    content: `<p>Sự xuất hiện của các mô hình ngôn ngữ lớn (LLM) như ChatGPT hay Claude đã gây ra một làn sóng lo ngại trong giới giáo dục. Học sinh có thể dùng AI để làm bài tập, viết luận văn — vậy giáo viên có vai trò gì?</p>
+    <p>Thực tế là AI không thể thay thế được những điều cốt lõi mà một giáo viên giỏi mang lại: sự đồng cảm, khả năng đọc hiểu cảm xúc học sinh, kinh nghiệm sống và truyền cảm hứng. AI là công cụ, còn con người mới là chủ thể giáo dục.</p>
+    <p>Hướng tiếp cận đúng đắn là dạy học sinh cách sử dụng AI có trách nhiệm — biết đặt câu hỏi, kiểm chứng thông tin, và sử dụng AI như một trợ lý thông minh chứ không phải máy chép bài. Đây là kỹ năng thiết yếu cho thế kỷ 21.</p>
+    <p>Tại trường Đại học Đà Lạt, chúng tôi đang được đào tạo để trở thành những giáo viên của tương lai — những người biết kết hợp công nghệ với nghiệp vụ sư phạm một cách sáng tạo và hiệu quả.</p>`
+  },
+  {
+    id: 4, cat: 'giaoduc', catLabel: 'Giáo Dục',
+    emoji: '📖', color: '#5C4A32', bg: '#F5EDD8',
+    title: 'Tại Sao Tôi Chọn Ngành Sư Phạm Tin Học?',
+    date: '10 Tháng 12, 2024',
+    excerpt: 'Câu chuyện cá nhân về hành trình tìm thấy đam mê và lý do chọn nghề giáo viên Tin Học trong thời đại số.',
+    content: `<p>Nhiều người hỏi tôi: "Tại sao không học kỹ thuật phần mềm hay an ninh mạng mà lại chọn sư phạm?" Câu trả lời của tôi luôn là: vì tôi muốn tạo ra tác động lâu dài hơn.</p>
+    <p>Một kỹ sư giỏi có thể tạo ra sản phẩm tốt cho hàng triệu người. Nhưng một giáo viên giỏi có thể đào tạo ra hàng nghìn kỹ sư giỏi — tác động nhân lên theo cấp số nhân qua nhiều thế hệ.</p>
+    <p>Tin Học là môn học đặc biệt: nó dạy không chỉ kỹ năng công nghệ mà còn dạy tư duy logic, khả năng giải quyết vấn đề có hệ thống, và sáng tạo trong kỹ thuật. Đây là những kỹ năng thiết yếu cho mọi ngành nghề trong tương lai.</p>
+    <p>Đà Lạt — thành phố sương mù với không khí trong lành — là nơi tôi đang trau dồi kiến thức và chuẩn bị hành trang để trở thành một giáo viên có tâm, có tầm trong kỷ nguyên số.</p>`
+  },
+  {
+    id: 5, cat: 'giaoduc', catLabel: 'Giáo Dục',
+    emoji: '🌱', color: '#3A5A40', bg: '#EDF4EE',
+    title: 'STEM Và Giáo Dục Toàn Diện: Cân Bằng Khoa Học Và Nhân Văn',
+    date: '18 Tháng 12, 2024',
+    excerpt: 'STEM rất quan trọng, nhưng một nền giáo dục thực sự tốt cần bao gồm cả nghệ thuật, đạo đức và kỹ năng sống.',
+    content: `<p>Làn sóng STEM (Khoa học, Công nghệ, Kỹ thuật, Toán học) đang được đẩy mạnh trên toàn thế giới, và Việt Nam không ngoại lệ. Điều này hoàn toàn có lý — nhân lực kỹ thuật số là nhu cầu cấp bách của nền kinh tế tri thức.</p>
+    <p>Tuy nhiên, các chuyên gia giáo dục hàng đầu cũng cảnh báo về việc bỏ quên giáo dục nhân văn. Nhiều công ty công nghệ lớn như Google, Apple đều nhấn mạnh rằng họ cần nhân sự không chỉ biết code, mà còn biết giao tiếp, đồng cảm và hiểu văn hóa.</p>
+    <p>Mô hình STEAM (thêm chữ A — Arts) hay thậm chí STREAM (thêm cả Reading và Writing) đang là xu hướng tích hợp nhằm tạo ra con người phát triển toàn diện. Đây cũng là triết lý giáo dục mà tôi theo đuổi.</p>`
+  },
+  // THESO THAO
+  {
+    id: 6, cat: 'thethao', catLabel: 'Thể Thao',
+    emoji: '⚽', color: '#A0522D', bg: '#F9EDE4',
+    title: 'Bóng Đá Việt Nam: Giấc Mơ World Cup Không Còn Xa',
+    date: '3 Tháng 1, 2025',
+    excerpt: 'Từ những thành tích ấn tượng tại AFF Cup và SEA Games, bóng đá Việt Nam đang dần khẳng định vị thế trên bản đồ châu Á.',
+    content: `<p>Bóng đá Việt Nam đã trải qua một thập kỷ chuyển mình ngoạn mục. Từ thời điểm vô địch AFF Cup 2018 dưới sự dẫn dắt của HLV Park Hang-seo, rồi những kỳ tích tại Asian Cup, đến những thành công ở cấp độ U23 và Olympic — chúng ta đã thấy tiềm năng thực sự của bóng đá nước nhà.</p>
+    <p>Thế hệ vàng với Quang Hải, Công Phượng, Văn Lâm... đã truyền cảm hứng cho hàng triệu bạn trẻ Việt Nam, trong đó có tôi. Mỗi trận đấu của đội tuyển quốc gia là dịp cả đất nước cùng đứng lên và hô vang "Việt Nam vô địch!"</p>
+    <p>Giấc mơ World Cup không còn là viễn tưởng. Với sự đầu tư bài bản, cơ sở hạ tầng được nâng cấp và nguồn tài năng trẻ dồi dào, bóng đá Việt Nam đang đi đúng hướng. Có lẽ World Cup 2030 hoặc 2034 sẽ là kỳ đại hội chứng kiến lần đầu tiên lá cờ đỏ sao vàng xuất hiện tại sân chơi lớn nhất hành tinh.</p>`
+  },
+  {
+    id: 7, cat: 'thethao', catLabel: 'Thể Thao',
+    emoji: '🏃', color: '#A0522D', bg: '#F9EDE4',
+    title: 'Lợi Ích Tuyệt Vời Của Chạy Bộ Mỗi Sáng',
+    date: '9 Tháng 1, 2025',
+    excerpt: 'Chỉ 30 phút chạy bộ mỗi ngày có thể thay đổi hoàn toàn sức khỏe thể chất và tinh thần của bạn. Khoa học đã chứng minh.',
+    content: `<p>Chạy bộ là một trong những bài tập đơn giản nhất nhưng lại mang lại lợi ích toàn diện nhất. Tôi bắt đầu chạy bộ mỗi sáng từ khi vào đại học, và sự thay đổi thật sự đáng kinh ngạc.</p>
+    <p>Về mặt thể chất: tăng cường tim mạch, đốt cháy calo, tăng cơ bắp và độ dẻo dai. Nhưng lợi ích tinh thần mới là điều tôi trân trọng nhất: chạy bộ giải phóng endorphin — "hormone hạnh phúc" — giúp giảm stress, cải thiện tâm trạng và tăng khả năng tập trung.</p>
+    <p>Một nghiên cứu từ Đại học Stanford cho thấy người chạy bộ thường xuyên có chỉ số sáng tạo cao hơn 81% so với người ít vận động. Điều này lý giải tại sao nhiều nhà khoa học, nhà văn và doanh nhân thành công đều là những người chạy bộ tận tụy.</p>
+    <p>Đà Lạt với không khí trong lành và những con đường uốn lượn giữa đồi thông là địa điểm lý tưởng để chạy bộ. Mỗi buổi sáng, tôi cảm thấy mình nạp đầy năng lượng để đón nhận ngày mới với tinh thần tích cực nhất.</p>`
+  },
+  {
+    id: 8, cat: 'thethao', catLabel: 'Thể Thao',
+    emoji: '🏸', color: '#5C4A32', bg: '#F5EDD8',
+    title: 'Cầu Lông — Môn Thể Thao Quốc Dân Của Người Việt',
+    date: '16 Tháng 1, 2025',
+    excerpt: 'Từ sân đất đỏ vỉa hè đến nhà thi đấu Olympic, cầu lông đã trở thành một phần không thể thiếu trong văn hóa thể thao Việt Nam.',
+    content: `<p>Không có môn thể thao nào phổ biến ở Việt Nam như cầu lông. Từ nông thôn đến thành thị, từ người già đến trẻ em, sân cầu lông luôn nhộn nhịp từ sáng sớm đến tối muộn. Đây là minh chứng cho sức sống mãnh liệt của môn thể thao này trong lòng người Việt.</p>
+    <p>Về mặt kỹ thuật, cầu lông đòi hỏi sự kết hợp hoàn hảo giữa tốc độ, sức mạnh, khéo léo và chiến thuật. Cú smash của tay vợt chuyên nghiệp có thể đạt tốc độ 400km/h — nhanh hơn cả một số loại xe đua. Đây thực sự là môn thể thao của những phản xạ và tư duy nhạy bén.</p>
+    <p>Nguyễn Tiến Minh — huyền thoại cầu lông Việt Nam — đã từng lọt top 5 thế giới và truyền cảm hứng cho biết bao thế hệ. Cùng với đó, cầu lông đang ngày càng được đầu tư bài bản hơn ở cấp độ trẻ em và thanh thiếu niên.</p>
+    <p>Bản thân tôi chơi cầu lông mỗi tuần ít nhất 3 buổi. Không chỉ là rèn thể lực, mỗi trận cầu còn là cơ hội giao lưu, kết bạn và học hỏi tinh thần thể thao: tôn trọng đối thủ, chấp nhận thất bại và không ngừng cố gắng.</p>`
+  },
+  {
+    id: 9, cat: 'thethao', catLabel: 'Thể Thao',
+    emoji: '🥇', color: '#A0522D', bg: '#F9EDE4',
+    title: 'SEA Games 33 Và Kỳ Vọng Của Thể Thao Việt Nam',
+    date: '24 Tháng 1, 2025',
+    excerpt: 'Với lực lượng vận động viên trẻ tài năng, Việt Nam đang chuẩn bị cho đấu trường SEA Games với nhiều kỳ vọng huy chương vàng.',
+    content: `<p>SEA Games là đấu trường thể thao lớn nhất khu vực Đông Nam Á, nơi các quốc gia tranh tài trên nhiều môn thể thao khác nhau. Với Việt Nam, SEA Games không chỉ là thi đấu mà còn là dịp để khẳng định vị thế quốc gia trong khu vực.</p>
+    <p>Tại SEA Games 32 tổ chức ở Campuchia năm 2023, đoàn thể thao Việt Nam đã giành được thứ hạng cao với nhiều huy chương vàng ở các môn như bơi lội, điền kinh, võ thuật và bóng đá. Đây là kết quả của sự đầu tư dài hơi và hệ thống đào tạo vận động viên ngày càng chuyên nghiệp.</p>
+    <p>Điểm đáng chú ý là ngày càng nhiều vận động viên trẻ dưới 20 tuổi xuất hiện và giành thành tích cao. Điều này cho thấy cơ sở phát triển thể thao của Việt Nam đang đi đúng hướng với tầm nhìn dài hạn.</p>`
+  },
+  {
+    id: 10, cat: 'thethao', catLabel: 'Thể Thao',
+    emoji: '🧘', color: '#5C4A32', bg: '#F5EDD8',
+    title: 'Yoga Và Thiền Định: Khi Tâm Trí Và Cơ Thể Hòa Quyện',
+    date: '1 Tháng 2, 2025',
+    excerpt: 'Không chỉ là xu hướng, yoga và thiền định là những phương pháp khoa học được chứng minh giúp cải thiện sức khỏe toàn diện.',
+    content: `<p>Trong thế giới hiện đại đầy áp lực, yoga và thiền định đang trở thành "liều thuốc" tinh thần không thể thiếu. Từ chỗ chỉ được thực hành ở các tu viện Ấn Độ, hai bộ môn này đã lan rộng ra toàn thế giới và được khoa học chứng nhận về hiệu quả.</p>
+    <p>Nghiên cứu từ Viện Y tế Quốc gia Mỹ (NIH) cho thấy người tập thiền thường xuyên có vùng vỏ não trước trán (prefrontal cortex) dày hơn — khu vực liên quan đến khả năng tự kiểm soát, ra quyết định và xử lý cảm xúc. Đây là bằng chứng khoa học thuyết phục về lợi ích não bộ của thiền định.</p>
+    <p>Đối với sinh viên như tôi, thiền định buổi sáng 10-15 phút trước khi học bài giúp tăng khả năng tập trung đáng kể. Không cần thiết bị đặc biệt, không cần không gian lớn — chỉ cần một góc yên tĩnh và ý thức hiện diện trong khoảnh khắc hiện tại.</p>`
+  },
+  // CHINH TRI
+  {
+    id: 11, cat: 'chinhtrị', catLabel: 'Chính Trị',
+    emoji: '🏛️', color: '#2C5282', bg: '#EBF4FF',
+    title: 'Ngoại Giao Cây Tre Của Việt Nam Trong Thế Giới Đa Cực',
+    date: '7 Tháng 2, 2025',
+    excerpt: 'Chính sách đối ngoại "cây tre" — mềm mại nhưng kiên cường — giúp Việt Nam duy trì độc lập chiến lược trong bối cảnh cạnh tranh địa chính trị phức tạp.',
+    content: `<p>Việt Nam đang thực hiện chính sách đối ngoại độc đáo được gọi là "ngoại giao cây tre" — mềm mại, linh hoạt nhưng có gốc rễ vững chắc dựa trên lợi ích quốc gia và độc lập tự chủ. Trong bối cảnh thế giới đang phân cực giữa các cường quốc, đây là chiến lược khôn ngoan.</p>
+    <p>Việt Nam hiện có quan hệ đối tác chiến lược toàn diện với tất cả 5 nước Ủy viên thường trực Hội đồng Bảo an LHQ: Mỹ, Trung Quốc, Nga, Anh và Pháp. Đây là thành tựu ngoại giao hiếm có mà ít quốc gia có được.</p>
+    <p>Triết lý "4 không" trong quốc phòng (không tham gia liên minh quân sự, không cho nước ngoài đặt căn cứ quân sự, không dựa vào nước này để chống nước khác, không dùng vũ lực trong quan hệ quốc tế) đã giúp Việt Nam tránh được các cuộc xung đột và duy trì môi trường hòa bình để phát triển.</p>
+    <p>Là sinh viên trẻ, tôi tự hào về đường lối đối ngoại khôn khéo của đất nước và tin rằng Việt Nam sẽ ngày càng có tiếng nói quan trọng hơn trên trường quốc tế.</p>`
+  },
+  {
+    id: 12, cat: 'chinhtrị', catLabel: 'Chính Trị',
+    emoji: '🌏', color: '#2C5282', bg: '#EBF4FF',
+    title: 'Biển Đông: Chủ Quyền Và Giải Pháp Hòa Bình',
+    date: '14 Tháng 2, 2025',
+    excerpt: 'Tranh chấp Biển Đông là vấn đề phức tạp đòi hỏi giải pháp hòa bình dựa trên luật pháp quốc tế và UNCLOS 1982.',
+    content: `<p>Biển Đông là một trong những vùng biển chiến lược nhất thế giới với hàng nghìn tỷ USD giá trị tài nguyên và tuyến hàng hải quan trọng. Tranh chấp chủ quyền ở đây liên quan đến nhiều quốc gia và là điểm nóng địa chính trị trong nhiều thập kỷ.</p>
+    <p>Việt Nam luôn nhất quán khẳng định chủ quyền đối với quần đảo Hoàng Sa và Trường Sa dựa trên bằng chứng lịch sử và luật pháp quốc tế, đặc biệt là Công ước LHQ về Luật Biển (UNCLOS 1982). Lập trường nhất quán này nhận được sự ủng hộ của nhiều quốc gia và cộng đồng quốc tế.</p>
+    <p>Giải pháp bền vững cho vấn đề Biển Đông chỉ có thể đến từ đối thoại hòa bình, tôn trọng luật pháp quốc tế và hợp tác đa phương. Đây là quan điểm mà Việt Nam kiên định theo đuổi trong mọi diễn đàn quốc tế.</p>
+    <p>Bảo vệ chủ quyền biển đảo không chỉ là nhiệm vụ của lực lượng vũ trang mà còn là trách nhiệm của mỗi công dân Việt Nam — đặc biệt là thế hệ trẻ chúng tôi.</p>`
+  },
+  {
+    id: 13, cat: 'chinhtrị', catLabel: 'Chính Trị',
+    emoji: '🗳️', color: '#5C4A32', bg: '#F5EDD8',
+    title: 'Vai Trò Của Thanh Niên Trong Chính Trị Hiện Đại',
+    date: '21 Tháng 2, 2025',
+    excerpt: 'Thế hệ Gen Z đang ngày càng tích cực tham gia vào các vấn đề chính trị-xã hội. Sự thay đổi này mang ý nghĩa gì?',
+    content: `<p>Trên toàn cầu, thế hệ thanh niên Gen Z (sinh từ 1997 đến 2012) đang thể hiện sự quan tâm sâu sắc hơn đến các vấn đề chính trị và xã hội so với các thế hệ trước. Từ phong trào biến đổi khí hậu của Greta Thunberg đến các cuộc biểu tình đòi công bằng xã hội — giọng nói của giới trẻ ngày càng được lắng nghe.</p>
+    <p>Tại Việt Nam, Đoàn Thanh niên Cộng sản Hồ Chí Minh và Hội Sinh viên là những tổ chức tạo cầu nối giữa thanh niên và các vấn đề chính trị-xã hội. Nhiều sinh viên tích cực tham gia các hoạt động tình nguyện, xã hội, và xây dựng đất nước.</p>
+    <p>Theo tôi, thanh niên nên quan tâm đến chính trị theo nghĩa rộng nhất: không chỉ bỏ phiếu hay tham gia chính đảng, mà còn là tích cực đóng góp cho cộng đồng, hiểu biết về pháp luật, theo dõi các chính sách và dùng tiếng nói có trách nhiệm của mình.</p>`
+  },
+  {
+    id: 14, cat: 'chinhtrị', catLabel: 'Chính Trị',
+    emoji: '🌿', color: '#2C5282', bg: '#EBF4FF',
+    title: 'Biến Đổi Khí Hậu: Vấn Đề Chính Trị Hay Khoa Học?',
+    date: '28 Tháng 2, 2025',
+    excerpt: 'Khi khoa học đã kết luận rõ ràng về biến đổi khí hậu, tại sao nó vẫn trở thành cuộc chiến chính trị? Và Việt Nam đang làm gì?',
+    content: `<p>Biến đổi khí hậu là một trong những thách thức lớn nhất của nhân loại trong thế kỷ 21. 97% nhà khoa học khí hậu đồng ý rằng biến đổi khí hậu đang xảy ra và chủ yếu do hoạt động của con người gây ra. Tuy nhiên, nó vẫn trở thành chủ đề tranh luận chính trị gay gắt ở nhiều quốc gia.</p>
+    <p>Việt Nam là một trong những quốc gia dễ bị tổn thương nhất bởi biến đổi khí hậu. Đồng bằng sông Cửu Long — "vựa lúa" của cả nước — đang bị xâm nhập mặn nghiêm trọng. Bão và lũ lụt ngày càng cực đoan hơn. Điều này không còn là lý thuyết mà là thực tế người dân đang sống mỗi ngày.</p>
+    <p>Tại COP26 và COP27, Việt Nam đã cam kết đạt phát thải ròng bằng 0 (Net Zero) vào năm 2050 và chuyển đổi năng lượng khỏi than đá. Đây là cam kết dũng cảm nhưng cũng đầy thách thức với một nền kinh tế đang phát triển nhanh như Việt Nam.</p>`
+  },
+  {
+    id: 15, cat: 'chinhtrị', catLabel: 'Chính Trị',
+    emoji: '🤝', color: '#5C4A32', bg: '#F5EDD8',
+    title: 'ASEAN Và Tầm Nhìn Cộng Đồng Đông Nam Á',
+    date: '7 Tháng 3, 2025',
+    excerpt: 'Sau hơn 57 năm thành lập, ASEAN đang đứng trước ngã rẽ quan trọng trong việc định hình tương lai khu vực Đông Nam Á.',
+    content: `<p>ASEAN (Hiệp hội các quốc gia Đông Nam Á) được thành lập năm 1967 với 5 nước thành viên ban đầu, nay đã mở rộng lên 10 quốc gia với tổng dân số hơn 680 triệu người và GDP khoảng 3,6 nghìn tỷ USD — nếu là một quốc gia, ASEAN sẽ là nền kinh tế lớn thứ 5 thế giới.</p>
+    <p>Việt Nam gia nhập ASEAN năm 1995 — một dấu mốc quan trọng trong quá trình hội nhập quốc tế sau thời kỳ Đổi Mới. Từ đó đến nay, Việt Nam đã đóng vai trò tích cực và có trách nhiệm trong tổ chức khu vực này, bao gồm việc đảm nhiệm chức Chủ tịch ASEAN năm 2020 với chủ đề "Gắn kết và chủ động thích ứng".</p>
+    <p>Tuy nhiên, ASEAN cũng đối mặt với nhiều thách thức: nguyên tắc đồng thuận đôi khi cản trở hành động nhanh chóng, cạnh tranh giữa các cường quốc bên ngoài tạo ra sức ép, và sự chênh lệch phát triển giữa các nước thành viên. Đây là những bài toán cần lời giải sáng tạo.</p>`
+  },
+  // KINH TE
+  {
+    id: 16, cat: 'kinhte', catLabel: 'Kinh Tế',
+    emoji: '📈', color: '#1A5276', bg: '#EAF2F8',
+    title: 'Kinh Tế Việt Nam 2024: Điểm Sáng Giữa Bức Tranh Toàn Cầu Ảm Đạm',
+    date: '12 Tháng 3, 2025',
+    excerpt: 'Trong khi nhiều nền kinh tế lớn tăng trưởng chậm lại, Việt Nam tiếp tục duy trì đà tăng trưởng ấn tượng với GDP trên 6%.',
+    content: `<p>Năm 2024, nền kinh tế toàn cầu tiếp tục phải đối mặt với nhiều thách thức: lạm phát cao ở các nước phương Tây, xung đột địa chính trị, và sự phục hồi chậm sau đại dịch. Trong bối cảnh đó, tăng trưởng GDP của Việt Nam đạt khoảng 6-7% là con số đáng ghi nhận.</p>
+    <p>Động lực tăng trưởng chính đến từ ba lĩnh vực: xuất khẩu (đặc biệt là điện tử, dệt may và giày dép), thu hút FDI từ các tập đoàn đa quốc gia chuyển dịch chuỗi cung ứng khỏi Trung Quốc, và nhu cầu tiêu dùng nội địa tăng mạnh của tầng lớp trung lưu đang phát triển.</p>
+    <p>Samsung, Intel, LG, và gần đây là nhiều tập đoàn Hàn Quốc, Nhật Bản, Mỹ đã chọn Việt Nam làm điểm đến đầu tư chiến lược. Điều này không chỉ mang lại việc làm mà còn giúp Việt Nam tiếp cận công nghệ và kỹ năng quản lý tiên tiến.</p>
+    <p>Tuy nhiên, để duy trì đà tăng trưởng bền vững, Việt Nam cần giải quyết những "điểm nghẽn" như: chất lượng nguồn nhân lực, hạ tầng cơ sở, cải cách thể chế và nâng cấp giá trị gia tăng trong chuỗi sản xuất.</p>`
+  },
+  {
+    id: 17, cat: 'kinhte', catLabel: 'Kinh Tế',
+    emoji: '🏙️', color: '#1A5276', bg: '#EAF2F8',
+    title: 'Kinh Tế Xanh: Con Đường Tăng Trưởng Bền Vững Cho Việt Nam',
+    date: '19 Tháng 3, 2025',
+    excerpt: 'Từ năng lượng tái tạo đến nông nghiệp hữu cơ, kinh tế xanh đang mở ra những cơ hội tăng trưởng mới không gây ô nhiễm môi trường.',
+    content: `<p>Kinh tế xanh (Green Economy) là mô hình tăng trưởng ưu tiên phúc lợi con người và công bằng xã hội trong khi giảm thiểu rủi ro môi trường. Đây không phải là sự đánh đổi giữa phát triển và bảo vệ môi trường, mà là con đường tăng trưởng thông minh hơn.</p>
+    <p>Việt Nam có tiềm năng rất lớn trong lĩnh vực năng lượng tái tạo. Với bờ biển dài 3.260km, chúng ta có thể khai thác điện gió ngoài khơi đủ cung cấp điện cho cả khu vực Đông Nam Á. Điện mặt trời ở các tỉnh miền Nam và Tây Nguyên cũng có tiềm năng khổng lồ chưa được khai thác hết.</p>
+    <p>Nông nghiệp hữu cơ và nông nghiệp công nghệ cao là một hướng đi khác đang được nhiều tỉnh thành triển khai. Thay vì cạnh tranh bằng giá rẻ, Việt Nam cần cạnh tranh bằng chất lượng và tính bền vững — đây mới là hướng đi dài hạn.</p>`
+  },
+  {
+    id: 18, cat: 'kinhte', catLabel: 'Kinh Tế',
+    emoji: '📱', color: '#5C4A32', bg: '#F5EDD8',
+    title: 'Kinh Tế Số Và Cơ Hội Cho Thế Hệ Trẻ Việt Nam',
+    date: '26 Tháng 3, 2025',
+    excerpt: 'E-commerce, fintech, startup công nghệ — nền kinh tế số đang tạo ra vô số cơ hội khởi nghiệp và làm giàu cho người trẻ Việt.',
+    content: `<p>Việt Nam được đánh giá là một trong những thị trường kinh tế số phát triển nhanh nhất Đông Nam Á. Với dân số trẻ (median age khoảng 31 tuổi), tỷ lệ sử dụng smartphone cao và thói quen mua sắm trực tuyến ngày càng phổ biến, Việt Nam có nền tảng lý tưởng cho kinh tế số.</p>
+    <p>Các "kỳ lân" công nghệ Việt Nam như VNG, VNPay, Momo hay Sky Mavis (Axie Infinity) đã chứng minh rằng startup Việt hoàn toàn có thể cạnh tranh ở tầm khu vực và toàn cầu. Hệ sinh thái startup tại Hà Nội và TP.HCM đang ngày càng sôi động với nhiều vòng gọi vốn triệu đô.</p>
+    <p>Với tôi — một sinh viên Sư Phạm Tin Học — kinh tế số mở ra cơ hội nghề nghiệp đa dạng trong tương lai: từ xây dựng nền tảng học trực tuyến (EdTech), đến phát triển ứng dụng giáo dục, hay đơn giản là dạy học trực tuyến cho học sinh toàn quốc.</p>
+    <p>Thế hệ chúng tôi đang bước vào thị trường lao động trong thời kỳ chuyển đổi số mạnh mẽ nhất. Đây vừa là thách thức (phải liên tục học hỏi và thích nghi) vừa là cơ hội (những ai nắm bắt kịp thời sẽ có lợi thế rất lớn).</p>`
+  },
+  {
+    id: 19, cat: 'kinhte', catLabel: 'Kinh Tế',
+    emoji: '🌾', color: '#1A5276', bg: '#EAF2F8',
+    title: 'Nông Nghiệp 4.0: Khi Công Nghệ Gặp Đồng Ruộng',
+    date: '2 Tháng 4, 2025',
+    excerpt: 'Drone phun thuốc, AI dự đoán thời tiết, IoT theo dõi độ ẩm đất... Cuộc cách mạng công nghiệp 4.0 đang biến đổi nền nông nghiệp Việt Nam.',
+    content: `<p>Việt Nam là quốc gia nông nghiệp với hơn 60% dân số liên quan đến sản xuất nông nghiệp. Tuy nhiên, năng suất lao động nông nghiệp của ta vẫn còn thấp so với các nước trong khu vực. Đây là "điểm nghẽn" cần được giải quyết bằng công nghệ.</p>
+    <p>Nông nghiệp 4.0 (Agriculture 4.0) áp dụng các công nghệ của cách mạng công nghiệp lần thứ 4 vào sản xuất nông nghiệp: IoT (Internet of Things) để theo dõi điều kiện đồng ruộng từ xa, Big Data và AI để phân tích và đưa ra quyết định canh tác tối ưu, drone để giám sát và phun thuốc chính xác, robot thu hoạch tự động.</p>
+    <p>Mô hình nhà máy thực phẩm thông minh của VinEco hay các trang trại thủy sản ứng dụng AI ở miền Tây là những ví dụ tiên phong. Họ đã chứng minh rằng công nghệ có thể tăng năng suất lên 3-5 lần trong khi giảm đáng kể sử dụng hóa chất và nước.</p>
+    <p>Đây là lĩnh vực mà kiến thức tin học và công nghệ có thể đóng góp trực tiếp vào giải quyết bài toán nông nghiệp quốc gia. Một lý do nữa để tôi tự hào khi chọn ngành Sư Phạm Tin Học.</p>`
+  },
+  {
+    id: 20, cat: 'kinhte', catLabel: 'Kinh Tế',
+    emoji: '💹', color: '#5C4A32', bg: '#F5EDD8',
+    title: 'Hiểu Về Lạm Phát: Tại Sao Mọi Thứ Ngày Càng Đắt Hơn?',
+    date: '9 Tháng 4, 2025',
+    excerpt: 'Lạm phát là gì, tại sao nó xảy ra, và người trẻ cần làm gì để bảo vệ tài chính cá nhân trước "kẻ trộm vô hình" này?',
+    content: `<p>Lạm phát là hiện tượng giá cả hàng hóa và dịch vụ tăng liên tục theo thời gian, làm giảm sức mua của đồng tiền. Nói đơn giản: cùng một số tiền, bạn mua được ít hàng hơn so với năm trước. Đây là lý do tại sao ông bà hay nói "ngày xưa 1.000 đồng mua được cả rổ thứ, giờ không mua nổi cái kẹo".</p>
+    <p>Nguyên nhân lạm phát đa dạng: in quá nhiều tiền (lạm phát tiền tệ), chi phí sản xuất tăng như giá xăng dầu, nguyên liệu (lạm phát chi phí đẩy), hay nhu cầu tăng đột biến vượt cung (lạm phát cầu kéo). Sau đại dịch COVID-19, lạm phát trên toàn cầu tăng mạnh do sự kết hợp của cả ba nguyên nhân này.</p>
+    <p>Để bảo vệ tài chính trước lạm phát, người trẻ cần hiểu nguyên tắc cơ bản: tiền tiết kiệm trong ngân hàng với lãi suất thấp hơn lạm phát thực chất là đang mất tiền. Do đó, cần học cách đầu tư: cổ phiếu, bất động sản, vàng, hay đơn giản là đầu tư vào bản thân thông qua giáo dục và kỹ năng.</p>
+    <p>Là sinh viên năm nhất, tôi đang học cách quản lý tài chính cá nhân — một kỹ năng không được dạy trong trường nhưng lại cực kỳ quan trọng cho tương lai.</p>`
+  }
+];
+
+/* ── RENDER POSTS ── */
+let currentFilter = 'all';
+
+function renderPosts(filter) {
+  const grid = document.getElementById('blogGrid');
+  const filtered = filter === 'all' ? posts : posts.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="post-card" onclick="openModal(${p.id})" data-cat="${p.cat}">
+      <div class="post-card-header" style="background:${p.bg}; color:${p.color};">
+        <span style="font-size:3.5rem;">${p.emoji}</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-category">${p.catLabel}</div>
+        <div class="post-title">${p.title}</div>
+        <div class="post-excerpt">${p.excerpt}</div>
+        <div class="post-footer">
+          <span class="post-date">${p.date}</span>
+          <span class="post-read-more">Đọc tiếp</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterPosts(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const grid = document.getElementById('blogGrid');
+  grid.style.opacity = '0';
+  grid.style.transform = 'translateY(12px)';
+  grid.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+  setTimeout(() => {
+    renderPosts(cat);
+    grid.style.opacity = '1';
+    grid.style.transform = 'translateY(0)';
+  }, 250);
+}
+
+/* ── MODAL ── */
+function openModal(id) {
+  const post = posts.find(p => p.id === id);
+  if (!post) return;
+  document.getElementById('modalCategory').textContent = post.catLabel;
+  document.getElementById('modalTitle').textContent = post.title;
+  document.getElementById('modalDate').textContent = post.date;
+  document.getElementById('modalContent').innerHTML = post.content;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay') && !e.target.classList.contains('modal-close')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow = ''; } });
+
+/* ── NAVBAR SCROLL ── */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+});
+
+/* ── MOBILE MENU ── */
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      e.target.style.transitionDelay = `${i * 0.05}s`;
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── SKILL BAR ANIMATION ── */
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-fill').forEach(bar => {
+        const w = bar.style.width;
+        bar.style.width = '0';
+        setTimeout(() => { bar.style.width = w; }, 100);
+      });
+      skillObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.skills-grid').forEach(el => skillObserver.observe(el));
+
+/* ── INIT ── */
+renderPosts('all');
+</script>
+</body>
+</html>
